@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "752773535686",
+    "project_id": "rent-project-e7390",
+    "storage_bucket": "rent-project-e7390.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:752773535686:android:0f8ec32432c4125ce184c7",
+        "android_client_info": {
+          "package_name": "com.example.untitled5"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDQxg-92i5Bn1WlQHoZJhs2g-4ILgFT0kA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
