@@ -56,6 +56,9 @@ class _HomescreenState extends ConsumerState<Homescreen> {
       padding:  EdgeInsets.all(8.0),
       child: ListView(
         children: [
+          // search bar
+
+
           //Carousel
           CarouselSlider(
               items: carouselRent.map((rent){
