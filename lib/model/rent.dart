@@ -32,6 +32,8 @@ class Rent{
   final bool isPrivate;
   final DateTime createdAt;
 
+  get location => null;
+
   Rent copyWith({bool? isPrivate}) {
     return Rent(
       id: id,
