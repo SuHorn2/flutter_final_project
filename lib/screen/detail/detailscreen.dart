@@ -151,7 +151,7 @@ class DetailScreen extends StatelessWidget {
                   children: [
                     StyleSubtitle("Area"),
                     SizedBox(height: 12),
-                    StyledText("${rent.area}"),
+                    StyledText("${rent.area} m²"),
                   ],
                 ),
 

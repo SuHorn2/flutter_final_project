@@ -152,7 +152,6 @@ class _HomescreenState extends ConsumerState<Homescreen> {
 
           const SizedBox(height: 12),
 
-          // NO RESULT MESSAGE
           if (filteredRents.isEmpty)
             const Padding(
               padding: EdgeInsets.only(top: 40),
@@ -163,7 +162,6 @@ class _HomescreenState extends ConsumerState<Homescreen> {
                 ),
               ),
             ),
-
           // RENT CARDS
           GridView.builder(
             shrinkWrap: true,

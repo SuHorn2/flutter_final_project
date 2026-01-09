@@ -56,5 +56,14 @@ class AuthService {
       return null;
     }
   }
+  static Future<void> updateUserName(String firstname, String lastname,) async {
+    final User? user = _firebaseAuth.currentUser;
+    if (user == null) return;
+    await _firestore.collection('users').doc(user.uid).update({
+      'firstname': firstname,
+      'lastname': lastname,
+    });
+  }
+
 
 }

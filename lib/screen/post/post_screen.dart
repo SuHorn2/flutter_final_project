@@ -393,12 +393,6 @@ class _PostScreenState extends ConsumerState<PostScreen> {
                     child:FilledButton(
                       onPressed: () async{
                         if(!_formGlobalKey.currentState!.validate())return;
-                        // if (images.isEmpty || _selectedLocation == null) {
-                        //   ScaffoldMessenger.of(context).showSnackBar(
-                        //     const SnackBar( content: Text("Image & location required")),
-                        //   );
-                        //   return;
-                        // }
                         _formGlobalKey.currentState!.save();
                         final newRent=Rent
                           (
@@ -417,16 +411,6 @@ class _PostScreenState extends ConsumerState<PostScreen> {
                           createdAt:  DateTime.now(),
                         );
                         await ref.read(userpostProvider.notifier).addRent(newRent);
-                        // for (int i = 0; i < rents.length; i++) {
-                        //   final r = rents[i];
-                        //   print("${i + 1}. ${r.title}");
-                        //   print("   Price: ${r.price}");
-                        //   print("   Bedroom/Bathroom: ${r.bedroom}/${r.bathroom}");
-                        //   print("   Area/Floor: ${r.area}/${r.floorLevel}");
-                        //   print("   Latitude/Longitude: ${r.latitude}, ${r.longitude}");
-                        //   print("   Images (${r.imagePaths.length}): ${r.imagePaths}");
-                        //   print("   Created At: ${r.createdAt}");
-                        // }
                         if (!mounted) return;
                         Navigator.pop(context);
                       },

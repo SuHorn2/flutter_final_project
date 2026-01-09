@@ -116,7 +116,7 @@ class _UpdatePostScreenState extends ConsumerState<UpdatePostScreen> {
     _selectedLocation = LatLng(rent.latitude, rent.longitude);
     _markers.add(
       Marker(
-        markerId: const MarkerId('saved_marker'),
+        markerId:  MarkerId('saved_marker'),
         position: _selectedLocation!,
       ),
     );
@@ -301,9 +301,9 @@ class _UpdatePostScreenState extends ConsumerState<UpdatePostScreen> {
                 SizedBox(height: 20,),
                 GridView.builder(
                   shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
+                  physics: NeverScrollableScrollPhysics(),
                   itemCount: images.length + 1, // +1 for the add button
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate:  SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 3,
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 10,
@@ -318,7 +318,7 @@ class _UpdatePostScreenState extends ConsumerState<UpdatePostScreen> {
                             border: Border.all(color: Colors.grey),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Icon(Icons.add, size: 40),
+                          child:  Icon(Icons.add, size: 40),
                         ),
                       );
                     } else {

@@ -21,12 +21,145 @@ class _ProfilescreenState extends ConsumerState<Profilescreen> {
   Widget build(BuildContext context) {
     final currentUserAsync = ref.watch(userProvider);
     final allPost=ref.watch(userpostProvider);
+    //update user name
+    void showUpdateNameDialog(BuildContext context,String currentFirstName, String currentLastName) {
+      final TextEditingController firstNameController = TextEditingController(text: currentFirstName);
+      final TextEditingController lastNameController = TextEditingController(text: currentLastName);
+      showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            title:  Text("Update Name"),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: firstNameController,
+                  decoration:  InputDecoration(
+                    labelText: "First Name",
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                 SizedBox(height: 10),
+                TextField(
+                  controller: lastNameController,
+                  decoration:  InputDecoration(
+                    labelText: "Last Name",
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                style: TextButton.styleFrom(
+                    foregroundColor: Colors.black,
+                    backgroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        side: BorderSide(
+                          color: Colors.black,
+                          width: 1,
+                        )
+                    )
+                ),
+                child:  Text("Cancel"),
+              ),
+              // Update button
+              ElevatedButton(
+                onPressed: () async {
+                  final firstName = firstNameController.text.trim();
+                  final lastName = lastNameController.text.trim();
+
+                  if (firstName.isEmpty || lastName.isEmpty) {
+                    return;
+                  }
+                  await AuthService.updateUserName(firstName, lastName);
+
+                  Navigator.pop(context);
+                },
+                style: TextButton.styleFrom(
+                    foregroundColor: Colors.black,
+                    backgroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        side: BorderSide(
+                          color: Colors.black,
+                          width: 1,
+                        )
+                    )
+                ),
+                child:  Text("Update"),
+              ),
+            ],
+          );
+        },
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(title: Text("Your Profile"),),
       body: Padding(
           padding: EdgeInsets.all(8.0),
         child: currentUserAsync.when(
             data: (currentUserAsync){
+              void _showMoreDialog(BuildContext context) {
+                showDialog(
+                  context: context,
+                  builder: (context) {
+                    return AlertDialog(
+                      title:Text("Options"),
+                      content: SizedBox(
+                          width: double.maxFinite,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                  foregroundColor: Colors.black,
+                                  backgroundColor: Colors.white,
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                      side: BorderSide(
+                                        color: Colors.black,
+                                        width: 1,
+                                      )
+                                  )
+                              ),
+                              onPressed:() {
+                                Navigator.pop(context);
+                                showUpdateNameDialog(context,currentUserAsync!.firstname?? "",currentUserAsync.lastname?? "" );
+                              },
+                              child: Text("Update"),
+                            ),
+                            ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                  foregroundColor: Colors.red,
+                                  backgroundColor: Colors.white,
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                      side: BorderSide(
+                                        color: Colors.black,
+                                        width: 1,
+                                      )
+                                  )
+                              ),
+                              onPressed: () {
+                                Navigator.pop(context);
+                                AuthService.signOut();
+                              },
+                              child: Text("Sign Out"),
+                            ),
+                          ],
+                        ),
+                      )
+                    );
+                  },
+                );
+              }
               if(currentUserAsync==null){
                 return Center(child: Text("Not Log in"),);
               }
@@ -34,34 +167,64 @@ class _ProfilescreenState extends ConsumerState<Profilescreen> {
               return Column(
                 children: [
                   // Profile
-                  Text(
-                    "Hello, ${currentUserAsync.lastname}, ${currentUserAsync.lastname}",
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "Hello, ${currentUserAsync.lastname} ${currentUserAsync.firstname}",
+                          style:  TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        IconButton(
+                          icon: Icon(Icons.more_vert), // 3 dots
+                          onPressed: () {
+                            _showMoreDialog(context);
+                          },
+                        ),
+                      ],
                     ),
                   ),
-                  //post place
-                  StyleTitle("this profile"),
-                  ElevatedButton(
-                      onPressed: (){
-                        Navigator.push(context, MaterialPageRoute(builder: (context){
-                          return PostScreen();
-                        }
-                        ),
+                  SizedBox(height: 10,),
+                  // POST button
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => PostScreen(),
+                          ),
                         );
                       },
-                      child: Text("post")),
-                  ElevatedButton(
-                      onPressed: (){
-                        AuthService.signOut();
-                      },
-                      child: Text("SignOut")),
+                      style: ElevatedButton.styleFrom(
+                          foregroundColor: Colors.black,
+                          backgroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                              side: BorderSide(
+                                color: Colors.black,
+                                width: 1,
+                              )
+                          )
+                      ),
+                      child:  Text("Post"),
 
+                    ),
+                  ),
+
+                  SizedBox(height: 10,),
+                  StyleTitle("Your house"),
                   //card
                   Expanded(
                     child: userPosts.isEmpty
-                        ? const Center(child: Text("No Post yet"))
+                        ?  Center(child: Text("No Post yet"))
                         :GridView.builder(
                       itemCount:userPosts.length,
                       gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(

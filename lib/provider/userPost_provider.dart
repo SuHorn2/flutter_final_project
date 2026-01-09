@@ -46,7 +46,7 @@ class UserpostNotifier extends _$UserpostNotifier{
     if (imageUrls.isNotEmpty) {
       await doc.update({'imagePaths': imageUrls});
     }
-    state = [...state, rent.copyWithUI(id:doc.id)];
+   // state = [...state, rent.copyWithUI(id:doc.id)];
   }
   //fetch data
   Future<void> fetchRents() async {
