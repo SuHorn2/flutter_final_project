@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:untitled5/model/rent.dart';
 import 'package:untitled5/provider/userPost_provider.dart';
-import 'package:untitled5/screen/chat/chatscreen.dart';
+import 'package:untitled5/screen/chat/message_list_screen.dart';
 import 'package:untitled5/screen/detail/detailscreen.dart';
 import 'package:untitled5/screen/home/homecard.dart';
 import 'package:untitled5/screen/profile/profilescreen.dart';
 import 'package:untitled5/screen/save/savescreen.dart';
+
 
 class Homescreen extends ConsumerStatefulWidget {
   const Homescreen({super.key});
@@ -32,7 +33,7 @@ class _HomescreenState extends ConsumerState<Homescreen> {
   Widget build(BuildContext context) {
     final pages = [
       buildHome(),
-      const ChatScreen(),
+      const MessageListScreen(),
       const SaveScreen(),
       const Profilescreen(),
     ];
